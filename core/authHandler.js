@@ -46,7 +46,7 @@ module.exports.resetPw = function (req, res) {
 			}
 		}).then(user => {
 			if (user) {
-				if (req.query.token == md5(req.query.login)) {
+				if (req.query.token == require('crypto').createHash('sha256').update(req.query.login).digest('hex')) {
 					res.render('resetpw', {
 						login: req.query.login,
 						token: req.query.token
