@@ -1,0 +1,57 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:4a96bdc9-76eb-4e15-8dea-b5a5b693d8a8",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T06:43:40Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "QuantumPatch",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "repo",
+      "name": "mubeen200/dvna",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mubeen200/dvna"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "quantumpatch:scan_id",
+        "value": "5c84f116840d"
+      },
+      {
+        "name": "quantumpatch:compliance_profile",
+        "value": "NIST_PQC"
+      },
+      {
+        "name": "quantumpatch:data_shelf_life_years",
+        "value": "10"
+      },
+      {
+        "name": "quantumpatch:readiness_before",
+        "value": "None"
+      },
+      {
+        "name": "quantumpatch:readiness_after",
+        "value": "None"
+      },
+      {
+        "name": "quantumpatch:quantum_vulnerable_assets",
+        "value": "0"
+      }
+    ]
+  },
+  "components": [],
+  "dependencies": []
+}
