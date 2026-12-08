@@ -1,6 +1,10 @@
 var db = require('../models')
 var bCrypt = require('bcrypt')
-var md5 = require('md5')
+var crypto = require('crypto')
+
+function sha256(data) {
+	return crypto.createHash('sha256').update(data).digest('hex')
+}
 
 module.exports.isAuthenticated = function (req, res, next) {
 	if (req.isAuthenticated()) {
@@ -46,7 +50,7 @@ module.exports.resetPw = function (req, res) {
 			}
 		}).then(user => {
 			if (user) {
-				if (req.query.token == md5(req.query.login)) {
+				if (req.query.token == sha256(req.query.login)) {
 					res.render('resetpw', {
 						login: req.query.login,
 						token: req.query.token
@@ -75,7 +79,7 @@ module.exports.resetPwSubmit = function (req, res) {
 				}
 			}).then(user => {
 				if (user) {
-					if (req.body.token == md5(req.body.login)) {
+					if (req.body.token == sha256(req.body.login)) {
 						user.password = bCrypt.hashSync(req.body.password, bCrypt.genSaltSync(10), null)
 						user.save().then(function () {
 							req.flash('success', "Passowrd successfully reset")
